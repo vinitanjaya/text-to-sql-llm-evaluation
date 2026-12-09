@@ -1,0 +1,7 @@
+pandas
+requests
+torch
+transformers
+accelerate
+huggingface_hub
+matplotlib

@@ -1,0 +1,41 @@
+id,level,question,gold_sql
+1,simple,How many customers are there?,SELECT COUNT(*) FROM Customer;
+2,simple,How many tracks are there?,SELECT COUNT(*) FROM Track;
+3,simple,List the names of all genres.,SELECT Name FROM Genre;
+4,simple,List the first and last names of customers from Brazil.,"SELECT FirstName, LastName FROM Customer WHERE Country = 'Brazil';"
+5,simple,How many albums are there?,SELECT COUNT(*) FROM Album;
+6,simple,List the names of all media types.,SELECT Name FROM MediaType;
+7,simple,List the invoice IDs and totals of invoices with a total greater than 10.,"SELECT InvoiceId, Total FROM Invoice WHERE Total > 10;"
+8,simple,How many employees are there?,SELECT COUNT(*) FROM Employee;
+9,simple,List the names and durations in milliseconds of the 5 longest tracks.,"SELECT Name, Milliseconds FROM Track ORDER BY Milliseconds DESC LIMIT 5;"
+10,simple,List the distinct countries that customers come from.,SELECT DISTINCT Country FROM Customer;
+11,join,List each album title with its artist name.,"SELECT Album.Title, Artist.Name FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId;"
+12,join,List the names of all tracks on the album 'Let There Be Rock'.,SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Let There Be Rock';
+13,join,List each track name with its genre name.,"SELECT Track.Name AS TrackName, Genre.Name AS GenreName FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId;"
+14,join,List the names of all tracks in the genre 'Rock'.,SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Rock';
+15,join,List the names of the tracks in the playlist named 'Classical'.,SELECT Track.Name FROM Playlist JOIN PlaylistTrack ON Playlist.PlaylistId = PlaylistTrack.PlaylistId JOIN Track ON PlaylistTrack.TrackId = Track.TrackId WHERE Playlist.Name = 'Classical';
+16,join,"For each invoice, list the invoice ID and the customer's first and last name.","SELECT Invoice.InvoiceId, Customer.FirstName, Customer.LastName FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId;"
+17,join,List the distinct first and last names of customers who have an invoice with a total above 15.,"SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Customer.CustomerId = Invoice.CustomerId WHERE Invoice.Total > 15;"
+18,join,List the names of tracks whose media type is 'AAC audio file'.,SELECT Track.Name FROM Track JOIN MediaType ON Track.MediaTypeId = MediaType.MediaTypeId WHERE MediaType.Name = 'AAC audio file';
+19,join,"For each customer, list their first and last name and the first name of their support representative.","SELECT Customer.FirstName, Customer.LastName, Employee.FirstName AS RepFirstName FROM Customer JOIN Employee ON Customer.SupportRepId = Employee.EmployeeId;"
+20,join,Which artist made the album 'Big Ones'?,SELECT Artist.Name FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId WHERE Album.Title = 'Big Ones';
+21,join,List the track names and quantities for invoice 1.,"SELECT Track.Name, InvoiceLine.Quantity FROM InvoiceLine JOIN Track ON InvoiceLine.TrackId = Track.TrackId WHERE InvoiceLine.InvoiceId = 1;"
+22,join,List each employee's first and last name with their manager's first and last name.,"SELECT e.FirstName, e.LastName, m.FirstName AS ManagerFirstName, m.LastName AS ManagerLastName FROM Employee e LEFT JOIN Employee m ON e.ReportsTo = m.EmployeeId;"
+23,join,List the titles of all albums by the artist 'Iron Maiden'.,SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Iron Maiden';
+24,join,List the distinct titles of albums that contain tracks in the genre 'Jazz'.,SELECT DISTINCT Album.Title FROM Album JOIN Track ON Album.AlbumId = Track.AlbumId JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Jazz';
+25,join,What is the first and last name of the customer for invoice 100?,"SELECT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Customer.CustomerId = Invoice.CustomerId WHERE Invoice.InvoiceId = 100;"
+26,aggregation,What is the total sales amount across all invoices?,SELECT SUM(Total) FROM Invoice;
+27,aggregation,How many invoices are there per billing country?,"SELECT BillingCountry, COUNT(*) AS InvoiceCount FROM Invoice GROUP BY BillingCountry;"
+28,aggregation,"What is the total sales per billing country, highest first?","SELECT BillingCountry, SUM(Total) AS TotalSales FROM Invoice GROUP BY BillingCountry ORDER BY TotalSales DESC;"
+29,aggregation,What is the total sales per year?,"SELECT strftime('%Y', InvoiceDate) AS Year, SUM(Total) AS TotalSales FROM Invoice GROUP BY Year;"
+30,aggregation,What is the average invoice total?,SELECT AVG(Total) FROM Invoice;
+31,aggregation,How many tracks are there per genre?,"SELECT Genre.Name, COUNT(*) AS TrackCount FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId GROUP BY Genre.GenreId;"
+32,aggregation,"Which artist has the most albums, and how many?","SELECT Artist.Name, COUNT(*) AS AlbumCount FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId GROUP BY Artist.ArtistId ORDER BY AlbumCount DESC LIMIT 1;"
+33,aggregation,What is the average track length in milliseconds per genre?,"SELECT Genre.Name, AVG(Track.Milliseconds) AS AvgMilliseconds FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId GROUP BY Genre.GenreId;"
+34,aggregation,"Which countries have more than 5 customers, and how many?","SELECT Country, COUNT(*) AS CustomerCount FROM Customer GROUP BY Country HAVING COUNT(*) > 5;"
+35,aggregation,Which customer has spent the most in total?,"SELECT c.FirstName, c.LastName FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId ORDER BY SUM(i.Total) DESC LIMIT 1;"
+36,hard,List the first and last names of customers whose total spending is above the average total spending per customer.,"SELECT c.FirstName, c.LastName FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId HAVING SUM(i.Total) > (SELECT AVG(cust_total) FROM (SELECT SUM(Total) AS cust_total FROM Invoice GROUP BY CustomerId));"
+37,hard,List the names of tracks that are longer than the average track length.,SELECT Name FROM Track WHERE Milliseconds > (SELECT AVG(Milliseconds) FROM Track);
+38,hard,List the distinct first and last names of customers who bought at least one track in the genre 'Jazz'.,"SELECT DISTINCT c.FirstName, c.LastName FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId JOIN InvoiceLine il ON i.InvoiceId = il.InvoiceId JOIN Track t ON il.TrackId = t.TrackId JOIN Genre g ON t.GenreId = g.GenreId WHERE g.Name = 'Jazz';"
+39,hard,List the names of artists who have no albums.,SELECT Artist.Name FROM Artist LEFT JOIN Album ON Artist.ArtistId = Album.ArtistId WHERE Album.AlbumId IS NULL;
+40,hard,"What is the total revenue per genre (unit price times quantity), highest first?","SELECT g.Name, SUM(il.UnitPrice * il.Quantity) AS Revenue FROM InvoiceLine il JOIN Track t ON il.TrackId = t.TrackId JOIN Genre g ON t.GenreId = g.GenreId GROUP BY g.GenreId ORDER BY Revenue DESC;"

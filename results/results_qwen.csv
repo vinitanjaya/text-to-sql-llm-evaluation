@@ -1,0 +1,47 @@
+id,model,generated_sql,raw_output
+1,qwen2.5-coder-3b,SELECT COUNT(CustomerId) FROM Customer,SELECT COUNT(CustomerId) FROM Customer
+2,qwen2.5-coder-3b,SELECT COUNT(*) FROM Track,SELECT COUNT(*) FROM Track
+3,qwen2.5-coder-3b,SELECT Name FROM Genre,SELECT Name FROM Genre
+4,qwen2.5-coder-3b,"SELECT FirstName, LastName FROM Customer WHERE Country = 'Brazil'","SELECT FirstName, LastName FROM Customer WHERE Country = 'Brazil'"
+5,qwen2.5-coder-3b,SELECT COUNT(*) FROM Album,SELECT COUNT(*) FROM Album
+6,qwen2.5-coder-3b,SELECT Name FROM MediaType,SELECT Name FROM MediaType
+7,qwen2.5-coder-3b,"SELECT InvoiceId, Total FROM Invoice WHERE Total > 10","SELECT InvoiceId, Total FROM Invoice WHERE Total > 10"
+8,qwen2.5-coder-3b,SELECT COUNT(*) FROM Employee,SELECT COUNT(*) FROM Employee
+9,qwen2.5-coder-3b,"SELECT Name, Milliseconds FROM Track ORDER BY Milliseconds DESC LIMIT 5","SELECT Name, Milliseconds FROM Track ORDER BY Milliseconds DESC LIMIT 5"
+10,qwen2.5-coder-3b,SELECT DISTINCT Country FROM Customer,SELECT DISTINCT Country FROM Customer
+11,qwen2.5-coder-3b,"SELECT T1.Title, T2.Name FROM Album AS T1 INNER JOIN Artist AS T2 ON T1.ArtistId = T2.ArtistId","SELECT T1.Title, T2.Name FROM Album AS T1 INNER JOIN Artist AS T2 ON T1.ArtistId = T2.ArtistId"
+12,qwen2.5-coder-3b,SELECT T.Name FROM Track AS T INNER JOIN Album AS A ON T.AlbumId = A.AlbumId WHERE A.Title = 'Let There Be Rock',SELECT T.Name FROM Track AS T INNER JOIN Album AS A ON T.AlbumId = A.AlbumId WHERE A.Title = 'Let There Be Rock'
+13,qwen2.5-coder-3b,"SELECT T1.Name AS TrackName, T2.Name AS GenreName FROM Track AS T1 INNER JOIN Genre AS T2 ON T1.GenreId = T2.GenreId","SELECT T1.Name AS TrackName, T2.Name AS GenreName FROM Track AS T1 INNER JOIN Genre AS T2 ON T1.GenreId = T2.GenreId"
+14,qwen2.5-coder-3b,SELECT T.Name FROM Track AS T INNER JOIN Genre AS G ON T.GenreId = G.GenreId WHERE G.Name = 'Rock',SELECT T.Name FROM Track AS T INNER JOIN Genre AS G ON T.GenreId = G.GenreId WHERE G.Name = 'Rock'
+15,qwen2.5-coder-3b,SELECT T.Name FROM Track AS T INNER JOIN PlaylistTrack AS PT ON T.TrackId = PT.TrackId INNER JOIN Playlist AS P ON PT.PlaylistId = P.PlaylistId WHERE P.Name = 'Classical',SELECT T.Name FROM Track AS T INNER JOIN PlaylistTrack AS PT ON T.TrackId = PT.TrackId INNER JOIN Playlist AS P ON PT.PlaylistId = P.PlaylistId WHERE P.Name = 'Classical'
+16,qwen2.5-coder-3b,"SELECT T2.InvoiceId, T1.FirstName, T1.LastName FROM Customer AS T1 INNER JOIN Invoice AS T2 ON T1.CustomerId = T2.CustomerId","SELECT T2.InvoiceId, T1.FirstName, T1.LastName FROM Customer AS T1 INNER JOIN Invoice AS T2 ON T1.CustomerId = T2.CustomerId"
+17,qwen2.5-coder-3b,"SELECT DISTINCT T1.FirstName, T1.LastName FROM Customer AS T1 INNER JOIN Invoice AS T2 ON T1.CustomerId = T2.CustomerId WHERE T2.Total > 15","SELECT DISTINCT T1.FirstName, T1.LastName FROM Customer AS T1 INNER JOIN Invoice AS T2 ON T1.CustomerId = T2.CustomerId WHERE T2.Total > 15"
+18,qwen2.5-coder-3b,SELECT T.Name FROM Track AS T INNER JOIN MediaType AS M ON T.MediaTypeId = M.MediaTypeId WHERE M.Name = 'AAC audio file',SELECT T.Name FROM Track AS T INNER JOIN MediaType AS M ON T.MediaTypeId = M.MediaTypeId WHERE M.Name = 'AAC audio file'
+19,qwen2.5-coder-3b,"SELECT T1.FirstName, T1.LastName, T2.FirstName FROM Customer AS T1 INNER JOIN Employee AS T2 ON T1.SupportRepId = T2.EmployeeId","SELECT T1.FirstName, T1.LastName, T2.FirstName FROM Customer AS T1 INNER JOIN Employee AS T2 ON T1.SupportRepId = T2.EmployeeId"
+20,qwen2.5-coder-3b,SELECT T2.Name FROM Album AS T1 INNER JOIN Artist AS T2 ON T1.ArtistId = T2.ArtistId WHERE T1.Title = 'Big Ones',SELECT T2.Name FROM Album AS T1 INNER JOIN Artist AS T2 ON T1.ArtistId = T2.ArtistId WHERE T1.Title = 'Big Ones'
+21,qwen2.5-coder-3b,"SELECT T2.Name, T1.Quantity FROM InvoiceLine AS T1 INNER JOIN Track AS T2 ON T1.TrackId = T2.TrackId WHERE T1.InvoiceId = 1","SELECT T2.Name, T1.Quantity FROM InvoiceLine AS T1 INNER JOIN Track AS T2 ON T1.TrackId = T2.TrackId WHERE T1.InvoiceId = 1"
+22,qwen2.5-coder-3b,"SELECT e.FirstName, e.LastName, m.FirstName, m.LastName
+FROM Employee e
+LEFT JOIN Employee m ON e.ReportsTo = m.EmployeeId;","```sql
+SELECT e.FirstName, e.LastName, m.FirstName, m.LastName
+FROM Employee e
+LEFT JOIN Employee m ON e.ReportsTo = m.EmployeeId;
+```"
+23,qwen2.5-coder-3b,SELECT T1.Title FROM Album AS T1 INNER JOIN Artist AS T2 ON T1.ArtistId = T2.ArtistId WHERE T2.Name = 'Iron Maiden',SELECT T1.Title FROM Album AS T1 INNER JOIN Artist AS T2 ON T1.ArtistId = T2.ArtistId WHERE T2.Name = 'Iron Maiden'
+24,qwen2.5-coder-3b,SELECT DISTINCT T1.Title FROM Album AS T1 INNER JOIN Track AS T2 ON T1.AlbumId = T2.AlbumId INNER JOIN Genre AS T3 ON T2.GenreId = T3.GenreId WHERE T3.Name = 'Jazz',SELECT DISTINCT T1.Title FROM Album AS T1 INNER JOIN Track AS T2 ON T1.AlbumId = T2.AlbumId INNER JOIN Genre AS T3 ON T2.GenreId = T3.GenreId WHERE T3.Name = 'Jazz'
+25,qwen2.5-coder-3b,"SELECT T1.FirstName, T1.LastName FROM Customer AS T1 INNER JOIN Invoice AS T2 ON T1.CustomerId = T2.CustomerId WHERE T2.InvoiceId = 100","SELECT T1.FirstName, T1.LastName FROM Customer AS T1 INNER JOIN Invoice AS T2 ON T1.CustomerId = T2.CustomerId WHERE T2.InvoiceId = 100"
+26,qwen2.5-coder-3b,SELECT SUM(Total) FROM Invoice,SELECT SUM(Total) FROM Invoice
+27,qwen2.5-coder-3b,"SELECT BillingCountry, COUNT(*) AS InvoiceCount FROM Invoice GROUP BY BillingCountry","SELECT BillingCountry, COUNT(*) AS InvoiceCount FROM Invoice GROUP BY BillingCountry"
+28,qwen2.5-coder-3b,"SELECT BillingCountry, SUM(Total) AS TotalSales FROM Invoice GROUP BY BillingCountry ORDER BY TotalSales DESC","SELECT BillingCountry, SUM(Total) AS TotalSales FROM Invoice GROUP BY BillingCountry ORDER BY TotalSales DESC"
+29,qwen2.5-coder-3b,"SELECT strftime('%Y', InvoiceDate) AS Year, SUM(Total) AS TotalSales FROM Invoice GROUP BY Year","SELECT strftime('%Y', InvoiceDate) AS Year, SUM(Total) AS TotalSales FROM Invoice GROUP BY Year"
+30,qwen2.5-coder-3b,SELECT AVG(Total) FROM Invoice,SELECT AVG(Total) FROM Invoice
+31,qwen2.5-coder-3b,"SELECT T2.Name, COUNT(T1.TrackId) AS NumberOfTracks FROM InvoiceLine AS T1 INNER JOIN Track AS T2 ON T1.TrackId = T2.TrackId GROUP BY T2.GenreId","SELECT T2.Name, COUNT(T1.TrackId) AS NumberOfTracks FROM InvoiceLine AS T1 INNER JOIN Track AS T2 ON T1.TrackId = T2.TrackId GROUP BY T2.GenreId"
+32,qwen2.5-coder-3b,"SELECT T2.Name, COUNT(T1.AlbumId) AS NumberOfAlbums FROM Album AS T1 INNER JOIN Artist AS T2 ON T1.ArtistId = T2.ArtistId GROUP BY T2.Name ORDER BY NumberOfAlbums DESC LIMIT 1","SELECT T2.Name, COUNT(T1.AlbumId) AS NumberOfAlbums FROM Album AS T1 INNER JOIN Artist AS T2 ON T1.ArtistId = T2.ArtistId GROUP BY T2.Name ORDER BY NumberOfAlbums DESC LIMIT 1"
+33,qwen2.5-coder-3b,"SELECT T3.Name, AVG(T1.Milliseconds) AS AverageTrackLength FROM Track AS T1 INNER JOIN Genre AS T2 ON T1.GenreId = T2.GenreId INNER JOIN Album AS T3 ON T1.AlbumId = T3.AlbumId GROUP BY T3.Name","SELECT T3.Name, AVG(T1.Milliseconds) AS AverageTrackLength FROM Track AS T1 INNER JOIN Genre AS T2 ON T1.GenreId = T2.GenreId INNER JOIN Album AS T3 ON T1.AlbumId = T3.AlbumId GROUP BY T3.Name"
+34,qwen2.5-coder-3b,"SELECT Country, COUNT(*) FROM Customer GROUP BY Country HAVING COUNT(*) > 5","SELECT Country, COUNT(*) FROM Customer GROUP BY Country HAVING COUNT(*) > 5"
+35,qwen2.5-coder-3b,"SELECT c.FirstName, c.LastName FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId ORDER BY SUM(i.Total) DESC LIMIT 1","SELECT c.FirstName, c.LastName FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId ORDER BY SUM(i.Total) DESC LIMIT 1"
+36,qwen2.5-coder-3b,"SELECT FirstName, LastName FROM Customer WHERE TotalSpent > ( SELECT AVG(TotalSpent) FROM Customer )","SELECT FirstName, LastName FROM Customer WHERE TotalSpent > ( SELECT AVG(TotalSpent) FROM Customer )"
+37,qwen2.5-coder-3b,SELECT Name FROM Track WHERE Milliseconds > ( SELECT AVG(Milliseconds) FROM Track ),SELECT Name FROM Track WHERE Milliseconds > ( SELECT AVG(Milliseconds) FROM Track )
+38,qwen2.5-coder-3b,"SELECT DISTINCT T1.FirstName, T1.LastName FROM Customer AS T1 INNER JOIN Invoice AS T2 ON T1.CustomerId = T2.CustomerId INNER JOIN InvoiceLine AS T3 ON T2.InvoiceId = T3.InvoiceId INNER JOIN Track AS T4 ON T3.TrackId = T4.TrackId INNER JOIN Genre AS T5 ON T4.GenreId = T5.GenreId WHERE T5.Name = 'Jazz'","SELECT DISTINCT T1.FirstName, T1.LastName FROM Customer AS T1 INNER JOIN Invoice AS T2 ON T1.CustomerId = T2.CustomerId INNER JOIN InvoiceLine AS T3 ON T2.InvoiceId = T3.InvoiceId INNER JOIN Track AS T4 ON T3.TrackId = T4.TrackId INNER JOIN Genre AS T5 ON T4.GenreId = T5.GenreId WHERE T5.Name = 'Jazz'"
+39,qwen2.5-coder-3b,SELECT Name FROM Artist WHERE ArtistId NOT IN (SELECT ArtistId FROM Album),SELECT Name FROM Artist WHERE ArtistId NOT IN (SELECT ArtistId FROM Album)
+40,qwen2.5-coder-3b,"SELECT T3.Name, SUM(T2.UnitPrice * T2.Quantity) AS TotalRevenue FROM InvoiceLine AS T2 INNER JOIN Track AS T3 ON T2.TrackId = T3.TrackId GROUP BY T3.GenreId ORDER BY TotalRevenue DESC","SELECT T3.Name, SUM(T2.UnitPrice * T2.Quantity) AS TotalRevenue FROM InvoiceLine AS T2 INNER JOIN Track AS T3 ON T2.TrackId = T3.TrackId GROUP BY T3.GenreId ORDER BY TotalRevenue DESC"

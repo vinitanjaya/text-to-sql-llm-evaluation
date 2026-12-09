@@ -1,0 +1,13 @@
+id,level,status,error_primary,error_secondary,question
+10,simple,wrong,wrong_table_or_column,extra_join,List the distinct countries that customers come from.
+19,join,wrong,extra_join,wrong_table_or_column,"For each customer, list their first and last name and the first name of their support representative."
+22,join,wrong,wrong_join_type,,List each employee's first and last name with their manager's first and last name.
+27,aggregation,error,hallucinated_column,missing_group_by,How many invoices are there per billing country?
+28,aggregation,error,hallucinated_column,extra_join,"What is the total sales per billing country, highest first?"
+29,aggregation,wrong,missing_group_by,extra_join,What is the total sales per year?
+31,aggregation,wrong,missing_column,,How many tracks are there per genre?
+33,aggregation,wrong,missing_group_by,missing_column,What is the average track length in milliseconds per genre?
+34,aggregation,error,hallucinated_column,wrong_aggregation,"Which countries have more than 5 customers, and how many?"
+35,aggregation,error,hallucinated_column,extra_join,Which customer has spent the most in total?
+36,hard,wrong,reasoning_subquery,wrong_aggregation,List the first and last names of customers whose total spending is above the average total spending per customer.
+40,hard,error,hallucinated_column,missing_join,"What is the total revenue per genre (unit price times quantity), highest first?"

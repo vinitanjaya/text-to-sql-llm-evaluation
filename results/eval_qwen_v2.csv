@@ -1,0 +1,179 @@
+id,level,question,gold_sql,model,generated_sql,raw_output,retried,seconds,status,note
+1,simple,How many customers are there?,SELECT COUNT(*) FROM Customer;,qwen2.5-coder-3b,SELECT COUNT(CustomerId) FROM Customer,SELECT COUNT(CustomerId) FROM Customer,False,1.32,correct,
+2,simple,How many tracks are there?,SELECT COUNT(*) FROM Track;,qwen2.5-coder-3b,SELECT COUNT(*) FROM Track,SELECT COUNT(*) FROM Track,False,1.2,correct,
+3,simple,List the names of all genres.,SELECT Name FROM Genre;,qwen2.5-coder-3b,SELECT Name FROM Genre,SELECT Name FROM Genre,False,1.16,correct,
+4,simple,List the first and last names of customers from Brazil.,"SELECT FirstName, LastName FROM Customer WHERE Country = 'Brazil';",qwen2.5-coder-3b,"SELECT FirstName, LastName FROM Customer WHERE Country = 'Brazil'","SELECT FirstName, LastName FROM Customer WHERE Country = 'Brazil'",False,1.57,correct,
+5,simple,How many albums are there?,SELECT COUNT(*) FROM Album;,qwen2.5-coder-3b,SELECT COUNT(*) FROM Album,SELECT COUNT(*) FROM Album,False,1.21,correct,
+6,simple,List the names of all media types.,SELECT Name FROM MediaType;,qwen2.5-coder-3b,SELECT Name FROM MediaType,SELECT Name FROM MediaType,False,1.14,correct,
+7,simple,List the invoice IDs and totals of invoices with a total greater than 10.,"SELECT InvoiceId, Total FROM Invoice WHERE Total > 10;",qwen2.5-coder-3b,"SELECT InvoiceId, Total FROM Invoice WHERE Total > 10;","```sql
+SELECT InvoiceId, Total FROM Invoice WHERE Total > 10;
+```",False,1.88,correct,
+8,simple,How many employees are there?,SELECT COUNT(*) FROM Employee;,qwen2.5-coder-3b,SELECT COUNT(*) FROM Employee,SELECT COUNT(*) FROM Employee,False,1.22,correct,
+9,simple,List the names and durations in milliseconds of the 5 longest tracks.,"SELECT Name, Milliseconds FROM Track ORDER BY Milliseconds DESC LIMIT 5;",qwen2.5-coder-3b,"SELECT T.Name, T.Milliseconds FROM Track AS T ORDER BY T.Milliseconds DESC LIMIT 5;","```sql
+SELECT T.Name, T.Milliseconds FROM Track AS T ORDER BY T.Milliseconds DESC LIMIT 5;
+```",False,2.23,correct,
+10,simple,List the distinct countries that customers come from.,SELECT DISTINCT Country FROM Customer;,qwen2.5-coder-3b,SELECT DISTINCT Country FROM Customer,SELECT DISTINCT Country FROM Customer,False,1.24,correct,
+11,join,List each album title with its artist name.,"SELECT Album.Title, Artist.Name FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId;",qwen2.5-coder-3b,"SELECT T1.Title, T2.Name FROM Album AS T1 INNER JOIN Artist AS T2 ON T1.ArtistId = T2.ArtistId","```sql
+SELECT T1.Title, T2.Name FROM Album AS T1 INNER JOIN Artist AS T2 ON T1.ArtistId = T2.ArtistId
+```",False,2.81,correct,
+12,join,List the names of all tracks on the album 'Let There Be Rock'.,SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Let There Be Rock';,qwen2.5-coder-3b,SELECT T.Name FROM Track AS T INNER JOIN Album AS A ON T.AlbumId = A.AlbumId WHERE A.Title = 'Let There Be Rock',"```sql
+SELECT T.Name FROM Track AS T INNER JOIN Album AS A ON T.AlbumId = A.AlbumId WHERE A.Title = 'Let There Be Rock'
+```",False,2.8,correct,
+13,join,List each track name with its genre name.,"SELECT Track.Name AS TrackName, Genre.Name AS GenreName FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId;",qwen2.5-coder-3b,"SELECT T.Name AS TrackName, G.Name AS GenreName
+FROM Track T
+JOIN Genre G ON T.GenreId = G.GenreId;","```sql
+SELECT T.Name AS TrackName, G.Name AS GenreName
+FROM Track T
+JOIN Genre G ON T.GenreId = G.GenreId;
+```",False,2.76,correct,
+14,join,List the names of all tracks in the genre 'Rock'.,SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Rock';,qwen2.5-coder-3b,SELECT T.Name FROM Track AS T INNER JOIN Genre AS G ON T.GenreId = G.GenreId WHERE G.Name = 'Rock',"```sql
+SELECT T.Name FROM Track AS T INNER JOIN Genre AS G ON T.GenreId = G.GenreId WHERE G.Name = 'Rock'
+```",False,2.66,correct,
+15,join,List the names of the tracks in the playlist named 'Classical'.,SELECT Track.Name FROM Playlist JOIN PlaylistTrack ON Playlist.PlaylistId = PlaylistTrack.PlaylistId JOIN Track ON PlaylistTrack.TrackId = Track.TrackId WHERE Playlist.Name = 'Classical';,qwen2.5-coder-3b,SELECT T.Name FROM Track AS T INNER JOIN PlaylistTrack AS PT ON T.TrackId = PT.TrackId INNER JOIN Playlist AS P ON PT.PlaylistId = P.PlaylistId WHERE P.Name = 'Classical',"```sql
+SELECT T.Name FROM Track AS T INNER JOIN PlaylistTrack AS PT ON T.TrackId = PT.TrackId INNER JOIN Playlist AS P ON PT.PlaylistId = P.PlaylistId WHERE P.Name = 'Classical'
+```",False,3.46,correct,
+16,join,"For each invoice, list the invoice ID and the customer's first and last name.","SELECT Invoice.InvoiceId, Customer.FirstName, Customer.LastName FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId;",qwen2.5-coder-3b,"SELECT i.InvoiceId, c.FirstName, c.LastName
+FROM Invoice i
+JOIN Customer c ON i.CustomerId = c.CustomerId;","```sql
+SELECT i.InvoiceId, c.FirstName, c.LastName
+FROM Invoice i
+JOIN Customer c ON i.CustomerId = c.CustomerId;
+```",False,2.67,correct,
+17,join,List the distinct first and last names of customers who have an invoice with a total above 15.,"SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Customer.CustomerId = Invoice.CustomerId WHERE Invoice.Total > 15;",qwen2.5-coder-3b,"SELECT DISTINCT T1.FirstName, T1.LastName FROM Customer AS T1 INNER JOIN Invoice AS T2 ON T1.CustomerId = T2.CustomerId WHERE T2.Total > 15","```sql
+SELECT DISTINCT T1.FirstName, T1.LastName FROM Customer AS T1 INNER JOIN Invoice AS T2 ON T1.CustomerId = T2.CustomerId WHERE T2.Total > 15
+```",False,3.17,correct,
+18,join,List the names of tracks whose media type is 'AAC audio file'.,SELECT Track.Name FROM Track JOIN MediaType ON Track.MediaTypeId = MediaType.MediaTypeId WHERE MediaType.Name = 'AAC audio file';,qwen2.5-coder-3b,SELECT T.Name FROM Track AS T INNER JOIN MediaType AS MT ON T.MediaTypeId = MT.MediaTypeId WHERE MT.Name = 'AAC audio file',"```sql
+SELECT T.Name FROM Track AS T INNER JOIN MediaType AS MT ON T.MediaTypeId = MT.MediaTypeId WHERE MT.Name = 'AAC audio file'
+```",False,2.69,correct,
+19,join,"For each customer, list their first and last name and the first name of their support representative.","SELECT Customer.FirstName, Customer.LastName, Employee.FirstName AS RepFirstName FROM Customer JOIN Employee ON Customer.SupportRepId = Employee.EmployeeId;",qwen2.5-coder-3b,"SELECT c.FirstName, c.LastName, e.FirstName AS SupportRepFirstName
+FROM Customer c
+JOIN Employee e ON c.SupportRepId = e.EmployeeId;","```sql
+SELECT c.FirstName, c.LastName, e.FirstName AS SupportRepFirstName
+FROM Customer c
+JOIN Employee e ON c.SupportRepId = e.EmployeeId;
+```",False,2.74,correct,
+20,join,Which artist made the album 'Big Ones'?,SELECT Artist.Name FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId WHERE Album.Title = 'Big Ones';,qwen2.5-coder-3b,SELECT T2.Name FROM Album AS T1 INNER JOIN Artist AS T2 ON T1.ArtistId = T2.ArtistId WHERE T1.Title = 'Big Ones',SELECT T2.Name FROM Album AS T1 INNER JOIN Artist AS T2 ON T1.ArtistId = T2.ArtistId WHERE T1.Title = 'Big Ones',False,2.76,correct,
+21,join,List the track names and quantities for invoice 1.,"SELECT Track.Name, InvoiceLine.Quantity FROM InvoiceLine JOIN Track ON InvoiceLine.TrackId = Track.TrackId WHERE InvoiceLine.InvoiceId = 1;",qwen2.5-coder-3b,"SELECT T.Name, IL.Quantity
+FROM Track AS T
+JOIN InvoiceLine AS IL ON T.TrackId = IL.TrackId
+WHERE IL.InvoiceId = 1;","```sql
+SELECT T.Name, IL.Quantity
+FROM Track AS T
+JOIN InvoiceLine AS IL ON T.TrackId = IL.TrackId
+WHERE IL.InvoiceId = 1;
+```",False,2.91,correct,
+22,join,List each employee's first and last name with their manager's first and last name.,"SELECT e.FirstName, e.LastName, m.FirstName AS ManagerFirstName, m.LastName AS ManagerLastName FROM Employee e LEFT JOIN Employee m ON e.ReportsTo = m.EmployeeId;",qwen2.5-coder-3b,"SELECT e.FirstName, e.LastName, m.FirstName AS ManagerFirstName, m.LastName AS ManagerLastName
+FROM Employee e
+LEFT JOIN Employee m ON e.ReportsTo = m.EmployeeId;","```sql
+SELECT e.FirstName, e.LastName, m.FirstName AS ManagerFirstName, m.LastName AS ManagerLastName
+FROM Employee e
+LEFT JOIN Employee m ON e.ReportsTo = m.EmployeeId;
+```",False,3.04,correct,
+23,join,List the titles of all albums by the artist 'Iron Maiden'.,SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Iron Maiden';,qwen2.5-coder-3b,SELECT T1.Title FROM Album AS T1 INNER JOIN Artist AS T2 ON T1.ArtistId = T2.ArtistId WHERE T2.Name = 'Iron Maiden',"```sql
+SELECT T1.Title FROM Album AS T1 INNER JOIN Artist AS T2 ON T1.ArtistId = T2.ArtistId WHERE T2.Name = 'Iron Maiden'
+```",False,2.95,correct,
+24,join,List the distinct titles of albums that contain tracks in the genre 'Jazz'.,SELECT DISTINCT Album.Title FROM Album JOIN Track ON Album.AlbumId = Track.AlbumId JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Jazz';,qwen2.5-coder-3b,"SELECT DISTINCT T1.Title
+FROM Album AS T1
+JOIN Track AS T2 ON T1.AlbumId = T2.AlbumId
+JOIN Genre AS T3 ON T2.GenreId = T3.GenreId
+WHERE T3.Name = 'Jazz'","```sql
+SELECT DISTINCT T1.Title
+FROM Album AS T1
+JOIN Track AS T2 ON T1.AlbumId = T2.AlbumId
+JOIN Genre AS T3 ON T2.GenreId = T3.GenreId
+WHERE T3.Name = 'Jazz'
+```",False,3.95,correct,
+25,join,What is the first and last name of the customer for invoice 100?,"SELECT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Customer.CustomerId = Invoice.CustomerId WHERE Invoice.InvoiceId = 100;",qwen2.5-coder-3b,"SELECT T2.FirstName, T2.LastName FROM Invoice AS T1 INNER JOIN Customer AS T2 ON T1.CustomerId = T2.CustomerId WHERE T1.InvoiceId = 100","SELECT T2.FirstName, T2.LastName FROM Invoice AS T1 INNER JOIN Customer AS T2 ON T1.CustomerId = T2.CustomerId WHERE T1.InvoiceId = 100",False,2.98,correct,
+26,aggregation,What is the total sales amount across all invoices?,SELECT SUM(Total) FROM Invoice;,qwen2.5-coder-3b,SELECT SUM(Total) FROM Invoice,SELECT SUM(Total) FROM Invoice,False,1.32,correct,
+27,aggregation,How many invoices are there per billing country?,"SELECT BillingCountry, COUNT(*) AS InvoiceCount FROM Invoice GROUP BY BillingCountry;",qwen2.5-coder-3b,"SELECT BillingCountry, COUNT(*) AS NumberOfInvoices
+FROM Invoice
+GROUP BY BillingCountry;","```sql
+SELECT BillingCountry, COUNT(*) AS NumberOfInvoices
+FROM Invoice
+GROUP BY BillingCountry;
+```",False,2.1,correct,
+28,aggregation,"What is the total sales per billing country, highest first?","SELECT BillingCountry, SUM(Total) AS TotalSales FROM Invoice GROUP BY BillingCountry ORDER BY TotalSales DESC;",qwen2.5-coder-3b,"SELECT BillingCountry, SUM(Total) AS TotalSales
+FROM Invoice
+GROUP BY BillingCountry
+ORDER BY TotalSales DESC;","```sql
+SELECT BillingCountry, SUM(Total) AS TotalSales
+FROM Invoice
+GROUP BY BillingCountry
+ORDER BY TotalSales DESC;
+```",False,2.46,correct,
+29,aggregation,What is the total sales per year?,"SELECT strftime('%Y', InvoiceDate) AS Year, SUM(Total) AS TotalSales FROM Invoice GROUP BY Year;",qwen2.5-coder-3b,"SELECT strftime('%Y', InvoiceDate) AS Year, SUM(Total) AS TotalSales
+FROM Invoice
+GROUP BY Year;","```sql
+SELECT strftime('%Y', InvoiceDate) AS Year, SUM(Total) AS TotalSales
+FROM Invoice
+GROUP BY Year;
+```",False,2.43,correct,
+30,aggregation,What is the average invoice total?,SELECT AVG(Total) FROM Invoice;,qwen2.5-coder-3b,SELECT AVG(Total) FROM Invoice,SELECT AVG(Total) FROM Invoice,False,1.32,correct,
+31,aggregation,How many tracks are there per genre?,"SELECT Genre.Name, COUNT(*) AS TrackCount FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId GROUP BY Genre.GenreId;",qwen2.5-coder-3b,"SELECT T2.Name, COUNT(T1.TrackId) AS NumberOfTracks FROM Track AS T1 INNER JOIN Genre AS T2 ON T1.GenreId = T2.GenreId GROUP BY T2.Name","SELECT T2.Name, COUNT(T1.TrackId) AS NumberOfTracks FROM Track AS T1 INNER JOIN Genre AS T2 ON T1.GenreId = T2.GenreId GROUP BY T2.Name",False,3.04,correct,
+32,aggregation,"Which artist has the most albums, and how many?","SELECT Artist.Name, COUNT(*) AS AlbumCount FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId GROUP BY Artist.ArtistId ORDER BY AlbumCount DESC LIMIT 1;",qwen2.5-coder-3b,"SELECT T2.Name, COUNT(T1.AlbumId) AS NumberOfAlbums FROM Album AS T1 INNER JOIN Artist AS T2 ON T1.ArtistId = T2.ArtistId GROUP BY T2.Name ORDER BY NumberOfAlbums DESC LIMIT 1","SELECT T2.Name, COUNT(T1.AlbumId) AS NumberOfAlbums FROM Album AS T1 INNER JOIN Artist AS T2 ON T1.ArtistId = T2.ArtistId GROUP BY T2.Name ORDER BY NumberOfAlbums DESC LIMIT 1",False,3.58,correct,
+33,aggregation,What is the average track length in milliseconds per genre?,"SELECT Genre.Name, AVG(Track.Milliseconds) AS AvgMilliseconds FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId GROUP BY Genre.GenreId;",qwen2.5-coder-3b,"SELECT T3.Name, AVG(T1.Milliseconds) AS AverageTrackLength
+FROM Track AS T1
+JOIN Genre AS T2 ON T1.GenreId = T2.GenreId
+JOIN Album AS T3 ON T1.AlbumId = T3.AlbumId
+GROUP BY T3.Name","SELECT T3.Name, AVG(T1.Milliseconds) AS AverageTrackLength
+FROM Track AS T1
+JOIN Genre AS T2 ON T1.GenreId = T2.GenreId
+JOIN Album AS T3 ON T1.AlbumId = T3.AlbumId
+GROUP BY T3.Name",False,4.11,error,no such column: T3.Name
+34,aggregation,"Which countries have more than 5 customers, and how many?","SELECT Country, COUNT(*) AS CustomerCount FROM Customer GROUP BY Country HAVING COUNT(*) > 5;",qwen2.5-coder-3b,"SELECT Country, COUNT(*) AS NumberOfCustomers FROM Customer GROUP BY Country HAVING COUNT(*) > 5","SELECT Country, COUNT(*) AS NumberOfCustomers FROM Customer GROUP BY Country HAVING COUNT(*) > 5",False,1.97,correct,
+35,aggregation,Which customer has spent the most in total?,"SELECT c.FirstName, c.LastName FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId ORDER BY SUM(i.Total) DESC LIMIT 1;",qwen2.5-coder-3b,"SELECT c.FirstName, c.LastName, SUM(il.UnitPrice * il.Quantity) AS TotalSpent
+FROM Customer c
+JOIN Invoice i ON c.CustomerId = i.CustomerId
+JOIN InvoiceLine il ON i.InvoiceId = il.InvoiceId
+GROUP BY c.CustomerId
+ORDER BY TotalSpent DESC
+LIMIT 1","SELECT c.FirstName, c.LastName, SUM(il.UnitPrice * il.Quantity) AS TotalSpent
+FROM Customer c
+JOIN Invoice i ON c.CustomerId = i.CustomerId
+JOIN InvoiceLine il ON i.InvoiceId = il.InvoiceId
+GROUP BY c.CustomerId
+ORDER BY TotalSpent DESC
+LIMIT 1",False,4.3,wrong,"gold 1 rows, model 1 rows"
+36,hard,List the first and last names of customers whose total spending is above the average total spending per customer.,"SELECT c.FirstName, c.LastName FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId HAVING SUM(i.Total) > (SELECT AVG(cust_total) FROM (SELECT SUM(Total) AS cust_total FROM Invoice GROUP BY CustomerId));",qwen2.5-coder-3b,"SELECT c.FirstName, c.LastName
+FROM Customer c
+JOIN Invoice i ON c.CustomerId = i.CustomerId
+GROUP BY c.CustomerId
+HAVING SUM(i.Total) > (SELECT AVG(Total) FROM Invoice);","```sql
+SELECT c.FirstName, c.LastName
+FROM Customer c
+JOIN Invoice i ON c.CustomerId = i.CustomerId
+GROUP BY c.CustomerId
+HAVING SUM(i.Total) > (SELECT AVG(Total) FROM Invoice);
+```",False,3.45,wrong,"gold 22 rows, model 59 rows"
+37,hard,List the names of tracks that are longer than the average track length.,SELECT Name FROM Track WHERE Milliseconds > (SELECT AVG(Milliseconds) FROM Track);,qwen2.5-coder-3b,SELECT Name FROM Track WHERE Milliseconds > (SELECT AVG(Milliseconds) FROM Track),"```sql
+SELECT Name FROM Track WHERE Milliseconds > (SELECT AVG(Milliseconds) FROM Track)
+```",False,2.02,correct,
+38,hard,List the distinct first and last names of customers who bought at least one track in the genre 'Jazz'.,"SELECT DISTINCT c.FirstName, c.LastName FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId JOIN InvoiceLine il ON i.InvoiceId = il.InvoiceId JOIN Track t ON il.TrackId = t.TrackId JOIN Genre g ON t.GenreId = g.GenreId WHERE g.Name = 'Jazz';",qwen2.5-coder-3b,"SELECT DISTINCT T2.FirstName, T2.LastName
+FROM InvoiceLine AS T1
+JOIN Invoice AS T3 ON T1.InvoiceId = T3.InvoiceId
+JOIN Customer AS T2 ON T3.CustomerId = T2.CustomerId
+JOIN Track AS T4 ON T1.TrackId = T4.TrackId
+JOIN Genre AS T5 ON T4.GenreId = T5.GenreId
+WHERE T5.Name = 'Jazz'
+GROUP BY T2.FirstName, T2.LastName;","```sql
+SELECT DISTINCT T2.FirstName, T2.LastName
+FROM InvoiceLine AS T1
+JOIN Invoice AS T3 ON T1.InvoiceId = T3.InvoiceId
+JOIN Customer AS T2 ON T3.CustomerId = T2.CustomerId
+JOIN Track AS T4 ON T1.TrackId = T4.TrackId
+JOIN Genre AS T5 ON T4.GenreId = T5.GenreId
+WHERE T5.Name = 'Jazz'
+GROUP BY T2.FirstName, T2.LastName;
+```",False,6.38,correct,
+39,hard,List the names of artists who have no albums.,SELECT Artist.Name FROM Artist LEFT JOIN Album ON Artist.ArtistId = Album.ArtistId WHERE Album.AlbumId IS NULL;,qwen2.5-coder-3b,SELECT Name FROM Artist WHERE ArtistId NOT IN (SELECT ArtistId FROM Album),SELECT Name FROM Artist WHERE ArtistId NOT IN (SELECT ArtistId FROM Album),False,1.78,correct,
+40,hard,"What is the total revenue per genre (unit price times quantity), highest first?","SELECT g.Name, SUM(il.UnitPrice * il.Quantity) AS Revenue FROM InvoiceLine il JOIN Track t ON il.TrackId = t.TrackId JOIN Genre g ON t.GenreId = g.GenreId GROUP BY g.GenreId ORDER BY Revenue DESC;",qwen2.5-coder-3b,"SELECT T3.Name AS GenreName, SUM(T2.UnitPrice * T2.Quantity) AS TotalRevenue
+FROM InvoiceLine AS T2
+JOIN Track AS T3 ON T2.TrackId = T3.TrackId
+GROUP BY T3.GenreId
+ORDER BY TotalRevenue DESC;","```sql
+SELECT T3.Name AS GenreName, SUM(T2.UnitPrice * T2.Quantity) AS TotalRevenue
+FROM InvoiceLine AS T2
+JOIN Track AS T3 ON T2.TrackId = T3.TrackId
+GROUP BY T3.GenreId
+ORDER BY TotalRevenue DESC;
+```",False,4.12,wrong,"gold 24 rows, model 24 rows"

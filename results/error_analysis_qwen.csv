@@ -1,0 +1,5 @@
+id,level,status,error_primary,error_secondary,question
+31,aggregation,wrong,wrong_aggregation,wrong_table_or_column,How many tracks are there per genre?
+33,aggregation,error,hallucinated_column,wrong_table_or_column,What is the average track length in milliseconds per genre?
+36,hard,error,hallucinated_column,reasoning_subquery,List the first and last names of customers whose total spending is above the average total spending per customer.
+40,hard,wrong,wrong_table_or_column,missing_join,"What is the total revenue per genre (unit price times quantity), highest first?"
